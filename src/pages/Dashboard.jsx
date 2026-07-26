@@ -1,0 +1,125 @@
+import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import FormAdicional from '../components/FormAdicional'
+import Adicional from '../components/Adicional'
+import Calendar from 'react-calendar'
+import 'react-calendar/dist/Calendar.css'
+
+const API = "http://localhost:3000"
+
+function Dashboard() {
+  const [adicionales, setAdicionales] = useState([])
+  const navigate = useNavigate()
+  const usuario = JSON.parse(localStorage.getItem('usuario'))
+  const token = localStorage.getItem('token')
+
+  async function cargarAdicionales() {
+    const res = await fetch(API + "/adicionales", {
+      headers: { Authorization: "Bearer " + token }
+    })
+    const datos = await res.json()
+    setAdicionales(datos)
+  }
+
+function tileClassName({ date }) {
+  const fechaStr = date.toISOString().split('T')[0]
+  const adicional = adicionales.find(function(a) {
+    return a.fecha.split('T')[0] === fechaStr
+  })
+  if (!adicional) return null
+  return adicional.pagado ? 'dia-cobrado' : 'dia-pendiente'
+}
+
+
+  useEffect(function() {
+    cargarAdicionales()
+  }, [])
+
+  async function agregarAdicional(form) {
+    await fetch(API + "/adicionales", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token
+      },
+      body: JSON.stringify(form)
+    })
+    cargarAdicionales()
+  }
+
+  async function togglePagado(id, pagado) {
+    await fetch(API + "/adicionales/" + id, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token
+      },
+      body: JSON.stringify({ pagado: pagado ? 0 : 1 })
+    })
+    cargarAdicionales()
+  }
+
+  async function eliminar(id) {
+    await fetch(API + "/adicionales/" + id, {
+      method: "DELETE",
+      headers: { Authorization: "Bearer " + token }
+    })
+    cargarAdicionales()
+  }
+
+  function cerrarSesion() {
+    localStorage.removeItem('token')
+    localStorage.removeItem('usuario')
+    navigate('/login')
+  }
+
+  const pendientes = adicionales.filter(function(a) { return !a.pagado })
+  const pagados = adicionales.filter(function(a) { return a.pagado })
+
+return (
+  <div className="dashboard">
+    <header className="dashboard-header">
+      <h1>Adicionales</h1>
+      <div className="header-right">
+        <span>Hola, {usuario?.nombre}</span>
+        <button onClick={cerrarSesion} className="btn-logout">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <div className="dashboard-content">
+      <div className="dashboard-main">
+        <FormAdicional onAgregar={agregarAdicional} />
+
+        <div className="seccion">
+          <h2>⏳ Pendientes de cobro ({pendientes.length})</h2>
+          {pendientes.length === 0 && <p className="vacio">No hay adicionales pendientes</p>}
+          {pendientes.map(function(a) {
+            return <Adicional key={a.id} adicional={a} onToggle={togglePagado} onEliminar={eliminar} />
+          })}
+        </div>
+
+        <div className="seccion">
+          <h2>✅ Cobrados ({pagados.length})</h2>
+          {pagados.length === 0 && <p className="vacio">No hay adicionales cobrados aún</p>}
+          {pagados.map(function(a) {
+            return <Adicional key={a.id} adicional={a} onToggle={togglePagado} onEliminar={eliminar} />
+          })}
+        </div>
+      </div>
+
+      <div className="dashboard-sidebar">
+        <div className="calendario-container">
+          <h2>📅 Calendario</h2>
+          <Calendar
+            locale="es-AR"
+            tileClassName={tileClassName}
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+)
+
+}
+
+export default Dashboard
