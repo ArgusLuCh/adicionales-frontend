@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-const API = "http://localhost:3000"
+const API = "https://adicionales-backend-production.up.railway.app"
 
 function Registro() {
   const [form, setForm] = useState({ nombre: "", email: "", password: "" })
