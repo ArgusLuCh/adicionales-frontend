@@ -1,5 +1,5 @@
 function Adicional({ adicional, onToggle, onEliminar }) {
-  const fecha = new Date(adicional.fecha).toLocaleDateString('es-AR')
+  const fecha = new Date(adicional.fecha + 'T12:00:00').toLocaleDateString('es-AR')
 
   return (
     <div className={`adicional-card ${adicional.pagado ? 'pagado' : ''}`}>
