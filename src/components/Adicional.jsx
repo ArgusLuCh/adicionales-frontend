@@ -1,4 +1,5 @@
 function Adicional({ adicional, onToggle, onEliminar }) {
+  console.log("fecha raw:", adicional.fecha)
   const fecha = new Date(adicional.fecha).toLocaleDateString('es-AR', { timeZone: 'America/Argentina/Salta' })
 
   return (
