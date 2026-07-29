@@ -25,10 +25,11 @@ function FormAdicional({ onAgregar }) {
           onChange={function(e) { setForm({...form, fecha: e.target.value}) }}
         />
         <input
-          type="number"
-          placeholder="Horas"
-          value={form.horas}
-          onChange={function(e) { setForm({...form, horas: e.target.value}) }}
+        type="number"
+        placeholder="Horas"
+        value={form.horas}
+        onChange={function(e) { setForm({...form, horas: e.target.value}) }}
+        onKeyDown={function(e) { if (e.key === 'Enter') handleSubmit() }}
         />
         <button onClick={handleSubmit}>Registrar</button>
       </div>
