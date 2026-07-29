@@ -1,5 +1,5 @@
 function Adicional({ adicional, onToggle, onEliminar }) {
-  const fecha = adicional.fecha
+  const fecha = adicional.fecha.split('-').reverse().join('/')
 
   return (
     <div className={`adicional-card ${adicional.pagado ? 'pagado' : ''}`}>
