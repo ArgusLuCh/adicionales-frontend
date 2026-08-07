@@ -3,11 +3,11 @@ import { useState } from 'react'
 function FormAdicional({ onAgregar }) {
   const [form, setForm] = useState({ empresa: "", fecha: "", horas: "" })
 
-  async function handleSubmit() {
-    if (!form.empresa || !form.fecha || !form.horas) return
-    await onAgregar(form)
-    setForm({ empresa: "", fecha: "", horas: "" })
-  }
+  async function handleSubmit(e) {
+  if (!form.empresa || !form.fecha || !form.horas) return
+  await onAgregar(form, e)
+  setForm({ empresa: "", fecha: "", horas: "" })
+}
 
   return (
     <div className="form-adicional">
@@ -31,7 +31,7 @@ function FormAdicional({ onAgregar }) {
         onChange={function(e) { setForm({...form, horas: e.target.value}) }}
         onKeyDown={function(e) { if (e.key === 'Enter') handleSubmit() }}
         />
-        <button onClick={handleSubmit}>Registrar</button>
+        <button onClick={function(e) { handleSubmit(e) }}>Agregar</button>
       </div>
     </div>
   )

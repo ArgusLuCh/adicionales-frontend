@@ -219,6 +219,7 @@ input[type="date"] {
   color: var(--color-text);
   outline: none;
   transition: border-color var(--transition-fast), background var(--transition-fast);
+  appearance: none;
   -webkit-appearance: none;
 }
 
@@ -559,13 +560,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-decoration: underline;
 }
 
 .adicional-detalle {
   font-size: var(--text-xs);
-  color: var(--color-text-muted);
+  color: var(--color-text) !important;
   margin-top: var(--space-1);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
+  font-weight: var(--weight-medium);
 }
 
 .adicional-acciones {
@@ -737,5 +740,30 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .form-grid input,
   .form-grid button {
     width: 100%;
+  }
+}
+
+/* ============================================
+   ANIMACIONES DE PARTÍCULAS
+   ============================================ */
+.particula {
+  position: fixed;
+  pointer-events: none;
+  animation: flotar 1.4s ease-out forwards;
+  z-index: 9999;
+  user-select: none;
+}
+
+@keyframes flotar {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100px) scale(0.8) rotate(15deg);
   }
 }

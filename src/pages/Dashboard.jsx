@@ -4,6 +4,7 @@ import FormAdicional from '../components/FormAdicional'
 import Adicional from '../components/Adicional'
 import Calendar from 'react-calendar'
 import 'react-calendar/dist/Calendar.css'
+import { lanzarParticulas } from '../utils/particulas'
 
 const API = "https://adicionales-backend-production.up.railway.app"
 
@@ -35,29 +36,31 @@ function tileClassName({ date }) {
     cargarAdicionales()
   }, [])
 
-  async function agregarAdicional(form) {
-    await fetch(API + "/adicionales", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token
-      },
-      body: JSON.stringify(form)
-    })
-    cargarAdicionales()
-  }
+  async function agregarAdicional(form, evento) {
+  await fetch(API + "/adicionales", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token
+    },
+    body: JSON.stringify(form)
+  })
+  if (evento) lanzarParticulas(evento.clientX, evento.clientY, 'registro')
+  cargarAdicionales()
+}
 
-  async function togglePagado(id, pagado) {
-    await fetch(API + "/adicionales/" + id, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token
-      },
-      body: JSON.stringify({ pagado: pagado ? 0 : 1 })
-    })
-    cargarAdicionales()
-  }
+  async function togglePagado(id, pagado, evento) {
+  await fetch(API + "/adicionales/" + id, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token
+    },
+    body: JSON.stringify({ pagado: pagado ? 0 : 1 })
+  })
+  if (!pagado && evento) lanzarParticulas(evento.clientX, evento.clientY, 'cobrado')
+  cargarAdicionales()
+}
 
   async function eliminar(id) {
     await fetch(API + "/adicionales/" + id, {
