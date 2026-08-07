@@ -13,6 +13,7 @@ function Dashboard() {
   const navigate = useNavigate()
   const usuario = JSON.parse(localStorage.getItem('usuario'))
   const token = localStorage.getItem('token')
+  const [mensaje, setMensaje] = useState("")
 
   async function cargarAdicionales() {
     const res = await fetch(API + "/adicionales", {
@@ -46,6 +47,8 @@ function tileClassName({ date }) {
     body: JSON.stringify(form)
   })
   if (evento) lanzarParticulas(evento.clientX, evento.clientY, 'registro')
+  setMensaje("✓ Adicional registrado correctamente")
+  setTimeout(() => setMensaje(""), 3000)
   cargarAdicionales()
 }
 
@@ -92,6 +95,11 @@ return (
     <div className="dashboard-content">
       <div className="dashboard-main">
         <FormAdicional onAgregar={agregarAdicional} />
+        {mensaje && (
+          <div className="mensaje-exito">
+            {mensaje}
+            </div>
+)}
 
         <div className="seccion">
           <h2>⏳ Pendientes de cobro ({pendientes.length})</h2>

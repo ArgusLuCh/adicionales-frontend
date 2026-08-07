@@ -767,3 +767,25 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     transform: translateY(-100px) scale(0.8) rotate(15deg);
   }
 }
+
+.mensaje-exito {
+  background: var(--color-success-bg);
+  border: 1px solid rgba(82, 183, 136, 0.2);
+  color: var(--color-success);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  text-align: center;
+  animation: aparecer 0.3s ease-out;
+}
+
+@keyframes aparecer {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
