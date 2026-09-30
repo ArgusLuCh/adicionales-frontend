@@ -23,47 +23,46 @@ function Dashboard() {
     setAdicionales(datos)
   }
 
-function tileClassName({ date }) {
-  const fechaStr = date.toISOString().split('T')[0]
-  const adicional = adicionales.find(function(a) {
-    return a.fecha.split('T')[0] === fechaStr
-  })
-  if (!adicional) return null
-  return adicional.pagado ? 'dia-cobrado' : 'dia-pendiente'
-}
-
+  function tileClassName({ date }) {
+    const fechaStr = date.toISOString().split('T')[0]
+    const adicional = adicionales.find(function(a) {
+      return a.fecha.split('T')[0] === fechaStr
+    })
+    if (!adicional) return null
+    return adicional.pagado ? 'dia-cobrado' : 'dia-pendiente'
+  }
 
   useEffect(function() {
     cargarAdicionales()
   }, [])
 
   async function agregarAdicional(form, evento) {
-  await fetch(API + "/adicionales", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: "Bearer " + token
-    },
-    body: JSON.stringify(form)
-  })
-  if (evento) lanzarParticulas(evento.clientX, evento.clientY, 'registro')
-  setMensaje("✓ Adicional registrado correctamente")
-  setTimeout(() => setMensaje(""), 3000)
-  cargarAdicionales()
-}
+    await fetch(API + "/adicionales", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token
+      },
+      body: JSON.stringify(form)
+    })
+    if (evento) lanzarParticulas(evento.clientX, evento.clientY, 'registro')
+    setMensaje("Adicional registrado")
+    setTimeout(() => setMensaje(""), 3000)
+    cargarAdicionales()
+  }
 
   async function togglePagado(id, pagado, evento) {
-  await fetch(API + "/adicionales/" + id, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: "Bearer " + token
-    },
-    body: JSON.stringify({ pagado: pagado ? 0 : 1 })
-  })
-  if (!pagado && evento) lanzarParticulas(evento.clientX, evento.clientY, 'cobrado')
-  cargarAdicionales()
-}
+    await fetch(API + "/adicionales/" + id, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token
+      },
+      body: JSON.stringify({ pagado: pagado ? 0 : 1 })
+    })
+    if (!pagado && evento) lanzarParticulas(evento.clientX, evento.clientY, 'cobrado')
+    cargarAdicionales()
+  }
 
   async function eliminar(id) {
     await fetch(API + "/adicionales/" + id, {
@@ -82,55 +81,50 @@ function tileClassName({ date }) {
   const pendientes = adicionales.filter(function(a) { return !a.pagado })
   const pagados = adicionales.filter(function(a) { return a.pagado })
 
-return (
-  <div className="dashboard">
-    <header className="dashboard-header">
-      <h1>Adicionales</h1>
-      <div className="header-right">
-        <span>Hola, {usuario?.nombre}</span>
-        <button onClick={cerrarSesion} className="btn-logout">Cerrar sesión</button>
-      </div>
-    </header>
+  return (
+    <div className="dashboard">
+      <header className="dashboard-header">
+        <h1>Adicionales</h1>
+        <div className="header-right">
+          <span>Hola, {usuario?.nombre}</span>
+          <button onClick={cerrarSesion} className="btn-logout">Cerrar sesión</button>
+        </div>
+      </header>
 
-    <div className="dashboard-content">
-      <div className="dashboard-main">
-        <FormAdicional onAgregar={agregarAdicional} />
-        {mensaje && (
-          <div className="mensaje-exito">
-            {mensaje}
-            </div>
-)}
+      <div className="dashboard-content">
+        <div className="dashboard-main">
+          <FormAdicional onAgregar={agregarAdicional} />
+          {mensaje && <div className="mensaje-exito">{mensaje}</div>}
 
-        <div className="seccion">
-          <h2>⏳ Pendientes de cobro ({pendientes.length})</h2>
-          {pendientes.length === 0 && <p className="vacio">No hay adicionales pendientes</p>}
-          {pendientes.map(function(a) {
-            return <Adicional key={a.id} adicional={a} onToggle={togglePagado} onEliminar={eliminar} />
-          })}
+          <div className="seccion">
+            <h2><span className="dot" />Pendientes de cobro <span className="count">{pendientes.length}</span></h2>
+            {pendientes.length === 0 && <p className="vacio">No hay adicionales pendientes</p>}
+            {pendientes.map(function(a) {
+              return <Adicional key={a.id} adicional={a} onToggle={togglePagado} onEliminar={eliminar} />
+            })}
+          </div>
+
+          <div className="seccion">
+            <h2><span className="dot done" />Cobrados <span className="count">{pagados.length}</span></h2>
+            {pagados.length === 0 && <p className="vacio">No hay adicionales cobrados aún</p>}
+            {pagados.map(function(a) {
+              return <Adicional key={a.id} adicional={a} onToggle={togglePagado} onEliminar={eliminar} />
+            })}
+          </div>
         </div>
 
-        <div className="seccion">
-          <h2>✅ Cobrados ({pagados.length})</h2>
-          {pagados.length === 0 && <p className="vacio">No hay adicionales cobrados aún</p>}
-          {pagados.map(function(a) {
-            return <Adicional key={a.id} adicional={a} onToggle={togglePagado} onEliminar={eliminar} />
-          })}
-        </div>
-      </div>
-
-      <div className="dashboard-sidebar">
-        <div className="calendario-container">
-          <h2>📅 Calendario</h2>
-          <Calendar
-            locale="es-AR"
-            tileClassName={tileClassName}
-          />
+        <div className="dashboard-sidebar">
+          <div className="calendario-container">
+            <h2>Calendario</h2>
+            <Calendar
+              locale="es-AR"
+              tileClassName={tileClassName}
+            />
+          </div>
         </div>
       </div>
     </div>
-  </div>
-)
-
+  )
 }
 
 export default Dashboard
