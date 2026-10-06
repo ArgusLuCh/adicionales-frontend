@@ -5,7 +5,7 @@
   --abyss: #02030b; --midnight: #04061c; --slate: #0c0a2b; --carbon: #13151f; --plum: #2c2b52;
   --iris: #292a4d; --graphite: #202333; --steel: #353545;
   --smoke: #9b9ba4; --ash: #b4b4bb; --bone: #fff;
-  --blue: #0067ff; --violet: #665eff; --coral: #ff3a63; --chartreuse: #ff0;
+  --blue: #0067ff; --violet: #665eff; --coral: #ff3a63; --chartreuse: #39ff14;
   --coral-grad: linear-gradient(135deg, oklch(0.81 0.15 47.92) 0%, oklch(0.69 0.26 16.93) 100%);
   --alpine: linear-gradient(135deg, rgb(2,229,239) 0%, rgb(72,89,235) 71.5%, rgb(138,56,244) 100%);
   --font-index: 'Inter Tight', 'Index', ui-sans-serif, system-ui, sans-serif;
